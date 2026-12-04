@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14284b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAChUlEQVR4nO3csU1DQRBAQYMogZiYFkhowKXQAm3QASl1uA8iyiAgQwTIT+huzUxsyRc8rb9Of311e388wLmuVx+A2QREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIjkZu3Xvx4/fvnJx+e3Pz3J/u4enlYf4Qcm0Bjvp5f308vqU3wnoGF2y0hAI+3TkICm2qQhAQ22Q0MCmm15QwIiERCJgMZb+ysmIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgksWrzWfbc8+3WP56/HlMIBIBkQiIREAkAiIREImASKbeAw29Nbk8JhCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASKa+0mq1eRMmEImASAREIiASAZEIiERAJFPvgYbemlweE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJFNfabXavAkTiERAJAIiERCJgEgERCIgkqn3QENvTS6PCUQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGNt3bLW0AkAppt+Z9MCIhEQIMtHz8HAc21Qz0HAQ21ST2HuZup/9Y+6Xy5ur0/rj7Dzywvf7NbOl/2DYgRPAORCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiL5BPnhMpcRng6RAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAChUlEQVR4nO3csU1DQRBAQYMogZiYFkhowKXQAm3QASl1uA8iyiAgQwTIT+huzUxsyRc8rb9Of311e388wLmuVx+A2QREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIjkZu3Xvx4/fvnJx+e3Pz3J/u4enlYf4Qcm0Bjvp5f308vqU3wnoGF2y0hAI+3TkICm2qQhAQ22Q0MCmm15QwIiERCJgMZb+ysmIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgksWrzWfbc8+3WP56/HlMIBIBkQiIREAkAiIREImASKbeAw29Nbk8JhCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASKa+0mq1eRMmEImASAREIiASAZEIiERAJFPvgYbemlweE4hEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJFNfabXavAkTiERAJAIiERCJgEgERCIgkqn3QENvTS6PCUQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGNt3bLW0AkAppt+Z9MCIhEQIMtHz8HAc21Qz0HAQ21ST2HuZup/9Y+6Xy5ur0/rj7Dzywvf7NbOl/2DYgRPAORCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiL5BPnhMpcRng6RAAAAAElFTkSuQmCC">
+<title>دفتر الحسابات</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6efe0;color:#22201a;font-size:16px}
+header{border-bottom:3px solid #b87333;background:#14284b;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0;flex:1}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit}
+main{padding:14px;max-width:640px;margin:0 auto;padding-bottom:90px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.acc{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.acc b{font-size:17px}.muted{color:#7a6a52;font-size:13px}
+.amt{font-weight:bold;direction:ltr;unicode-bidi:embed}
+input,textarea,select{width:100%;font:inherit;padding:11px;border:1px solid #d8c7a6;border-radius:8px;background:#fff;margin-top:4px}
+label{display:block;margin-top:10px;font-size:14px;color:#4a3d2a}
+.btn{background:#b87333;color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:bold;width:100%;margin-top:14px}
+.btn.sec{background:#efe3cc;color:#14284b}.thead{display:flex;gap:10px;background:#14284b;color:#fff;border-radius:10px 10px 0 0;padding:9px 14px;font-size:13px;font-weight:bold;margin-top:4px}.thead span:nth-child(1){min-width:30px}.thead span:nth-child(2){flex:1}.btn.red{background:#b3261e}
+.fab{position:fixed;bottom:18px;left:18px;background:#b87333;color:#fff;border:0;border-radius:28px;padding:15px 22px;font:inherit;font-weight:bold;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.row{display:flex;gap:10px;align-items:flex-start}
+.num{background:#b87333;color:#fff;border-radius:50%;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold}
+.grow{flex:1;min-width:0}
+.total{background:#14284b;color:#fff;border-bottom:4px solid #b87333;border-radius:12px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;font-size:18px}
+.notes{color:#7a6a52;font-size:13px;margin-top:3px;white-space:pre-wrap}
+.pos{color:#12733b}.neg{color:#b3261e}
+.warn{background:#fff4d6;border:1px solid #e8c766;border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px}
+.empty{text-align:center;color:#7a6a52;padding:40px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:16px;max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 4px;font-size:18px}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#12733b;color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-size:14px}.bk{background:#fff;border:1px solid #d8c7a6;border-right:5px solid #b87333;border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px}.bk button{margin-top:6px;background:#b87333;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit}.lock{position:fixed;inset:0;background:#14284b;color:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}.lock .fp{font-size:64px}.lock button{background:#b87333;color:#fff;border:0;border-radius:12px;padding:14px 26px;font:inherit;font-weight:bold}.lock .m{font-size:14px;color:#efe3cc;max-width:320px}.link{background:none;border:0;color:#14284b;font:inherit;padding:4px 8px}
+</style>
+</head>
+<body>
+<header><button id="back" style="display:none">→ رجوع</button><h1 id="title">دفتر الحسابات</h1><button id="menu">⋯</button></header>
+<main id="app"></main>
+<div id="modal"></div>
+<div id="lock" class="lock" style="display:none"></div>
+<script>
+var LASTKEY='daftar.last', db={nextAcc:1,accounts:[]}, storageOK=true, cur=null;
+function load(){try{var s=localStorage.getItem(EK);if(s)env=JSON.parse(s)}catch(e){storageOK=false}}
+function save(){persist()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function two(n){return (n<10?'0':'')+n}
+function stamp(iso){var d=new Date(iso);return d.getFullYear()+'/'+two(d.getMonth()+1)+'/'+two(d.getDate())+'  '+two(d.getHours())+':'+two(d.getMinutes())}
+function total(a){return a.entries.reduce(function(s,e){return s+e.amount},0)}
+function $(id){return document.getElementById(id)}
+function render(){
+  var app=$('app'),h='';
+  $('back').style.display=cur?'':'none';
+  if(!storageOK)h+='<div class="warn">المتصفح مش بيسمح بحفظ البيانات هنا. افتح الملف في Chrome أو Safari عادي مش من جوا واتساب.</div>';
+  h+=bkBanner();
+  if(!cur){
+    $('title').textContent='دفتر الحسابات';
+    if(!db.accounts.length)h+='<div class="empty">لسه مفيش حسابات.<br>اضغط "حساب جديد" وسجل اسم الشخص.</div>';
+    db.accounts.forEach(function(a){
+      var t=total(a);
+      h+='<div class="card acc" onclick="openAcc('+a.id+')"><div><b>'+esc(a.name)+'</b><div class="muted">'+a.entries.length+' قيد</div></div><div class="amt '+(t<0?'neg':'')+'">'+fmt(t)+'</div></div>';
+    });
+    h+='<button class="fab" onclick="quickAdd()">+ قيد سريع</button><button class="link" style="position:fixed;bottom:30px;right:14px;background:#efe3cc;border-radius:20px" onclick="newAcc()">حساب جديد</button>';
+  }else{
+    var a=acc(cur);$('title').textContent=a.name;
+    h+='<div class="total"><span>الإجمالي</span><span class="amt">'+fmt(total(a))+'</span></div>';
+    if(!a.entries.length)h+='<div class="empty">مفيش قيود. اضغط "قيد جديد".</div>';
+    if(a.entries.length)h+='<div class="thead"><span>#</span><span>البيان / التاريخ</span><span>المبلغ</span></div>';a.entries.slice().reverse().forEach(function(e){
+      h+='<div class="card row" onclick="editEntry('+e.n+')"><div class="num">'+e.n+'</div><div class="grow"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(e.desc)+'</b><span class="amt '+(e.amount<0?'neg':'pos')+'">'+fmt(e.amount)+'</span></div><div class="muted" style="direction:ltr;text-align:right">'+stamp(e.at)+'</div>'+(e.notes?'<div class="notes">'+esc(e.notes)+'</div>':'')+'</div></div>';
+    });
+    h+='<button class="fab" onclick="newEntry()">+ قيد جديد</button>';
+  }
+  app.innerHTML=h;
+}
+function acc(id){return db.accounts.filter(function(a){return a.id===id})[0]}
+function openAcc(id){cur=id;render();window.scrollTo(0,0)}
+$('back').onclick=function(){cur=null;render()};
+function modal(html){$('modal').innerHTML='<div class="modal" onclick="if(event.target===this)closeM()"><div class="sheet">'+html+'</div></div>'}
+function closeM(){$('modal').innerHTML=''}
+function newAcc(){modal('<h2>حساب جديد</h2><label>اسم الشخص</label><input id="f_name" placeholder="مثال: أحمد محمد"><button class="btn" onclick="saveAcc()">حفظ</button><button class="btn sec" onclick="closeM()">إلغاء</button>');setTimeout(function(){$('f_name').focus()},50)}
+function saveAcc(){var n=$('f_name').value.trim();if(!n){$('f_name').focus();return}db.accounts.push({id:db.nextAcc++,name:n,nextN:1,entries:[]});save();closeM();render()}
+function entryForm(e,isNew){
+  var a=acc(cur);
+  return '<h2>'+(isNew?'قيد جديد رقم '+a.nextN:'قيد رقم '+e.n)+'</h2><div class="muted">'+(isNew?'التاريخ والوقت بيتسجلوا تلقائي وقت الحفظ':'اتسجل: '+stamp(e.at))+'</div>'+
+  '<label>المبلغ (اكتب - قبل الرقم لو سالب)</label><input id="f_amt" type="text" inputmode="decimal" value="'+(isNew?'':esc(e.amount))+'" placeholder="0">'+
+  '<label>البيان (ده بخصوص إيه)</label><input id="f_desc" value="'+(isNew?'':esc(e.desc))+'">'+
+  '<label>ملاحظات (اختياري)</label><textarea id="f_notes" rows="3">'+(isNew?'':esc(e.notes))+'</textarea>';
+}
+function parseAmt(s){s=String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[٫]/g,'.').replace(/[٬,\s]/g,'');return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN}
+function newEntry(){modal(entryForm(null,true)+'<button class="btn" onclick="saveEntry()">حفظ القيد</button><button class="btn sec" onclick="closeM()">إلغاء</button>');setTimeout(function(){$('f_amt').focus()},50)}
+function readForm(){var amt=parseAmt($('f_amt').value),desc=$('f_desc').value.trim();
+  if(isNaN(amt)){alert('اكتب المبلغ كرقم');$('f_amt').focus();return null}
+  if(!desc){alert('اكتب البيان');$('f_desc').focus();return null}
+  return{amount:amt,desc:desc,notes:$('f_notes').value.trim()}}
+function saveEntry(){var v=readForm();if(!v)return;var a=acc(cur);a.entries.push({n:a.nextN++,at:new Date().toISOString(),amount:v.amount,desc:v.desc,notes:v.notes});save();closeM();render()}
+function editEntry(n){var a=acc(cur),e=a.entries.filter(function(x){return x.n===n})[0];
+  modal(entryForm(e,false)+'<button class="btn" onclick="updEntry('+n+')">حفظ التعديل</button><button class="btn sec" onclick="closeM()">إلغاء</button><button class="btn red" id="delb" onclick="delEntry('+n+')">حذف القيد</button>')}
+function updEntry(n){var v=readForm();if(!v)return;var a=acc(cur),e=a.entries.filter(function(x){return x.n===n})[0];e.amount=v.amount;e.desc=v.desc;e.notes=v.notes;save();closeM();render()}
+var delArm=0;
+function delEntry(n){var b=$('delb');if(!delArm){delArm=1;b.textContent='اضغط تاني للتأكيد (الرقم مش هيتعاد استخدامه)';return}delArm=0;var a=acc(cur);a.entries=a.entries.filter(function(x){return x.n!==n});save();closeM();render()}
+$('menu').onclick=function(){
+  modal('<h2>القائمة</h2>'+(cur?'<button class="btn sec" onclick="renameAcc()">تغيير اسم الحساب</button><button class="btn sec" onclick="csv()">تصدير الحساب CSV</button><button class="btn red" id="delacc" onclick="delAcc()">حذف الحساب</button>':'')+
+  ''+lockMenu()+'<button class="btn sec" onclick="backup()">نسخة احتياطية (ملف)</button><button class="btn sec" onclick="$(\'imp\').click()">استرجاع نسخة احتياطية</button><input id="imp" type="file" accept=".json" style="display:none" onchange="restore(this)"><button class="btn" onclick="closeM()">إغلاق</button>')};
+function dl(name,text,type){var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(u);l.remove()},500)}
+function backup(){var d=new Date();dl('daftar-backup-'+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())+'.json',backupText(),'application/json');closeM()}
+function restore(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var e=JSON.parse(r.result);if(!e.wk||!e.ct)throw 0;}catch(x){alert('الملف ده مش نسخة صالحة');return}
+  var p=prompt('عبارة السر الخاصة بالنسخة دي:');if(!p)return;var old=env;env=JSON.parse(r.result);unlockPass(p).then(function(){return persist()}).then(function(){cur=null;closeM();render();alert('تم الاسترجاع')}).catch(function(){env=old;alert('عبارة السر غلط أو الملف تالف')})};r.readAsText(f)}
+function csv(){if(!confirm('ملف CSV مش مشفر. أي حد يوصله يقدر يقراه. كمل؟'))return;var a=acc(cur),rows=[['الرقم','التاريخ والوقت','المبلغ','البيان','ملاحظات']];a.entries.forEach(function(e){rows.push([e.n,stamp(e.at),e.amount,e.desc,e.notes])});
+  var t='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');dl(a.name+'.csv',t,'text/csv');closeM()}
+function renameAcc(){var a=acc(cur);modal('<h2>تغيير الاسم</h2><input id="f_name" value="'+esc(a.name)+'"><button class="btn" onclick="var v=$(\'f_name\').value.trim();if(v){acc(cur).name=v;save();closeM();render()}">حفظ</button><button class="btn sec" onclick="closeM()">إلغاء</button>')}
+function delAcc(){var b=$('delacc');if(!delArm){delArm=1;b.textContent='اضغط تاني لتأكيد حذف الحساب وكل قيوده';return}delArm=0;db.accounts=db.accounts.filter(function(x){return x.id!==cur});cur=null;save();closeM();render()}
+
+/* ---------- نسخ احتياطي تلقائي ---------- */
+var bk={supported:typeof window.showDirectoryPicker==='function',handle:null,state:'none',last:null,err:''};
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('daftar-bk',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbGet(k){return idb().then(function(d){return new Promise(function(res){var q=d.transaction('k').objectStore('k').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}})})}
+function idbSet(k,v){return idb().then(function(d){return new Promise(function(res){var t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=res})})}
+function bkInit(){if(!bk.supported){render();return}
+  idbGet('dir').then(function(h){if(!h){render();return}bk.handle=h;return h.queryPermission({mode:'readwrite'}).then(function(p){bk.state=p==='granted'?'ok':'need';if(p==='granted')autoBackup(true);render()})}).catch(function(){render()})}
+function bkChoose(){window.showDirectoryPicker({mode:'readwrite'}).then(function(h){bk.handle=h;bk.state='ok';return idbSet('dir',h)}).then(function(){autoBackup(true);render()}).catch(function(e){if(e&&e.name!=='AbortError'){bk.err='تعذر اختيار المجلد: '+e.name;render()}})}
+function bkRegrant(){bk.handle.requestPermission({mode:'readwrite'}).then(function(p){bk.state=p==='granted'?'ok':'need';if(p==='granted')autoBackup(true);render()})}
+var bkT=null;
+function autoBackup(now){if(!bk.handle||bk.state!=='ok')return;clearTimeout(bkT);bkT=setTimeout(doBackup,now?0:800)}
+function doBackup(){var data=backupText();
+  bk.handle.getFileHandle('daftar-backup.json',{create:true}).then(function(f){return f.createWritable()}).then(function(w){return w.write(data).then(function(){return w.close()})}).then(function(){bk.last=new Date();bk.err='';render()}).catch(function(e){bk.state='need';bk.err='فشل النسخ: '+e.name;render()})}
+function bkBanner(){
+  if(!bk.supported)return '<div class="bk">النسخ التلقائي لمجلد مش متاح في المتصفح ده. استخدم Chrome على أندرويد (إصدار 132 أو أحدث).</div>';
+  if(!bk.handle)return '<div class="bk">النسخ الاحتياطي التلقائي لسه مش شغال.<br><button onclick="bkChoose()">اختار مجلد النسخ الاحتياطي</button>'+(bk.err?'<div class="muted">'+bk.err+'</div>':'')+'</div>';
+  if(bk.state!=='ok')return '<div class="bk">المتصفح طلب تأكيد تاني للنسخ التلقائي ('+esc(bk.handle.name)+').<br><button onclick="bkRegrant()">تفعيل النسخ</button>'+(bk.err?'<div class="muted">'+bk.err+'</div>':'')+'</div>';
+  return '<div class="bk">✔ النسخ التلقائي شغال في مجلد "'+esc(bk.handle.name)+'"'+(bk.last?' · آخر نسخة '+two(bk.last.getHours())+':'+two(bk.last.getMinutes()):'')+'</div>';
+}
+
+/* ---------- تشفير + قفل ---------- */
+var EK='daftar.env', env=null, dk=null, dkRaw=null, unlockedAt=0, enc=new TextEncoder(), dec=new TextDecoder(), wq=Promise.resolve();
+function b64(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function rnd(n){return crypto.getRandomValues(new Uint8Array(n))}
+function cryptoOK(){return !!(window.crypto&&crypto.subtle&&window.isSecureContext)}
+function kdf(pass,salt,iter){return crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+function aesEnc(key,bytes){var iv=rnd(12);return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,bytes).then(function(ct){return{iv:b64(iv),ct:b64(ct)}})}
+function aesDec(key,o){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.ct))}
+function setupVault(pass,initial){var salt=rnd(16),iter=600000;
+  return kdf(pass,salt,iter).then(function(wk){return crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']).then(function(k){dk=k;return crypto.subtle.exportKey('raw',k)}).then(function(raw){dkRaw=raw;return aesEnc(wk,raw)})})
+   .then(function(w){env={v:1,salt:b64(salt),iter:iter,wk:w};db=initial||{nextAcc:1,accounts:[]};return persist()})}
+function openWithKey(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',true,['encrypt','decrypt']).then(function(k){dk=k;dkRaw=raw;return aesDec(k,{iv:env.iv,ct:env.ct})}).then(function(pt){db=JSON.parse(dec.decode(pt))})}
+function unlockPass(pass){return kdf(pass,unb64(env.salt),env.iter).then(function(wk){return aesDec(wk,env.wk)}).then(openWithKey)}
+function persist(){var snap=JSON.stringify(db);wq=wq.then(function(){return aesEnc(dk,enc.encode(snap))}).then(function(o){env.iv=o.iv;env.ct=o.ct;try{localStorage.setItem(EK,JSON.stringify(env));storageOK=true}catch(e){storageOK=false;alert('تعذر الحفظ على الجهاز.')}autoBackup()}).catch(function(){});return wq}
+function backupText(){var e={v:env.v,salt:env.salt,iter:env.iter,wk:env.wk,iv:env.iv,ct:env.ct};return JSON.stringify(e)}
+function lockNow(){dk=null;dkRaw=null;db={nextAcc:1,accounts:[]};cur=null;closeM();showLockScreen()}
+function showLockScreen(msg){var l=$('lock');l.style.display='flex';
+  if(!cryptoOK()){l.innerHTML='<div class="fp">⚠️</div><div class="m">التشفير محتاج Chrome ولينك https. افتح التطبيق من اللينك الرسمي.</div>';return}
+  if(!env){l.innerHTML='<div class="fp">🔐</div><b style="font-size:20px">إعداد الدفتر</b><div class="m">اختار عبارة سر. بتتستخدم لتشفير كل بياناتك والنسخة الاحتياطية.<br><b>لو نسيتها مفيش أي طريقة لاسترجاع البيانات، ولا أنا ولا أي حد يقدر.</b> اكتبها في مكان آمن.</div><input id="p1" type="password" placeholder="عبارة السر (8 حروف على الأقل)" style="max-width:320px"><input id="p2" type="password" placeholder="أعد كتابتها" style="max-width:320px"><div class="m" id="lerr"></div><button id="lockbtn">إنشاء الدفتر</button>';
+    $('lockbtn').onclick=function(){var a=$('p1').value,b=$('p2').value;if(a.length<8){$('lerr').textContent='قصيرة: 8 حروف على الأقل';return}if(a!==b){$('lerr').textContent='العبارتين مش متطابقتين';return}$('lockbtn').disabled=true;$('lerr').textContent='جاري التشفير...';
+      var old=null;try{old=JSON.parse(localStorage.getItem('daftar.v1'))}catch(e){}
+      setupVault(a,old).then(function(){try{localStorage.removeItem('daftar.v1')}catch(e){}afterOpen()}).catch(function(){$('lerr').textContent='فشل الإعداد';$('lockbtn').disabled=false})};return}
+  l.innerHTML='<div class="fp">🔒</div><b style="font-size:20px">دفتر الحسابات</b><div class="m">'+(msg||'ادخل عبارة السر')+'</div><input id="p1" type="password" placeholder="عبارة السر" style="max-width:320px"><div class="m" id="lerr"></div><button id="lockbtn">فتح</button>'+(env.prf?'<button id="fpbtn" style="background:#efe3cc;color:#14284b">فتح بالبصمة</button>':'');
+  var go=function(){$('lerr').textContent='جاري الفتح...';unlockPass($('p1').value).then(afterOpen).catch(function(){$('lerr').textContent='عبارة السر غلط';})};
+  $('lockbtn').onclick=go;$('p1').onkeydown=function(e){if(e.key==='Enter')go()};if(env.prf){$('fpbtn').onclick=fpUnlock;}}
+function afterOpen(){$('lock').style.display='none';unlockedAt=Date.now();render();bkInit();if(/[?&]add=1/.test(location.search))quickAdd()}
+/* بصمة: تفتح المفتاح فعلاً عن طريق WebAuthn PRF لو الموبايل بيدعمه */
+var PRFSALT=enc.encode('daftar-prf-v1');
+function prfKey(out){return crypto.subtle.importKey('raw',out,'AES-GCM',false,['encrypt','decrypt'])}
+function enableFp(){if(!dk||!window.PublicKeyCredential){alert('البصمة مش متاحة هنا');return}
+  navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'دفتر الحسابات'},user:{id:rnd(16),name:'owner',displayName:'صاحب الدفتر'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},extensions:{prf:{}},timeout:60000}})
+  .then(function(c){var id=c.rawId;return navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{id:id,type:'public-key'}],userVerification:'required',extensions:{prf:{eval:{first:PRFSALT}}},timeout:60000}}).then(function(a){var r=a.getClientExtensionResults().prf;if(!r||!r.results||!r.results.first)throw new Error('noprf');return prfKey(r.results.first)}).then(function(k){return aesEnc(k,new Uint8Array(dkRaw))}).then(function(o){env.prf={id:b64(id),iv:o.iv,ct:o.ct};return persist()})})
+  .then(function(){closeM();render();flash('تم تفعيل فتح البصمة')}).catch(function(e){alert(e&&e.message==='noprf'?'موبايلك أو متصفحك مش بيدعم استخدام البصمة كمفتاح. هتفضل تفتح بعبارة السر.':'تعذر تفعيل البصمة: '+(e&&e.name||''))})}
+function fpUnlock(){navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{id:unb64(env.prf.id),type:'public-key'}],userVerification:'required',extensions:{prf:{eval:{first:PRFSALT}}},timeout:60000}}).then(function(a){var r=a.getClientExtensionResults().prf;if(!r||!r.results||!r.results.first)throw 0;return prfKey(r.results.first)}).then(function(k){return aesDec(k,env.prf)}).then(openWithKey).then(afterOpen).catch(function(){$('lerr').textContent='فشل الفتح بالبصمة. استخدم عبارة السر.'})}
+function disableFp(){delete env.prf;persist().then(function(){closeM();render();flash('اتلغى فتح البصمة')})}
+function flash(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+var hiddenAt=0;
+document.addEventListener('visibilitychange',function(){if(!dk)return;if(document.visibilityState==='hidden')hiddenAt=Date.now();else if(Date.now()-hiddenAt>60000)lockNow()});
+function lockMenu(){return '<button class="btn sec" onclick="lockNow()">قفل الدفتر الآن</button>'+(env&&env.prf?'<button class="btn sec" onclick="disableFp()">إلغاء فتح البصمة</button>':'<button class="btn sec" onclick="enableFp()">تفعيل فتح البصمة</button>')}
+/* ---------- إدخال سريع ---------- */
+function quickAdd(){
+  if(!db.accounts.length){newAcc();return}
+  var last=+localStorage.getItem(LASTKEY)||db.accounts[0].id;if(!acc(last))last=db.accounts[0].id;
+  var opts=db.accounts.map(function(a){return '<option value="'+a.id+'"'+(a.id===last?' selected':'')+'>'+esc(a.name)+'</option>'}).join('');
+  modal('<h2>قيد سريع</h2><label>الحساب</label><select id="q_acc" onchange="qNum()">'+opts+'</select><div class="muted" id="q_n"></div>'+
+   '<label>المبلغ</label><input id="f_amt" type="text" inputmode="decimal" placeholder="0">'+
+   '<label>البيان</label><input id="f_desc"><label>ملاحظات (اختياري)</label><textarea id="f_notes" rows="2"></textarea>'+
+   '<button class="btn" onclick="quickSave()">حفظ</button><button class="btn sec" onclick="closeM()">إغلاق</button>');
+  qNum();setTimeout(function(){$('f_amt').focus()},80)}
+function qNum(){var a=acc(+$('q_acc').value);$('q_n').textContent='رقم القيد: '+a.nextN+' · التاريخ والوقت تلقائي'}
+function quickSave(){var v=readForm();if(!v)return;var id=+$('q_acc').value,a=acc(id);a.entries.push({n:a.nextN++,at:new Date().toISOString(),amount:v.amount,desc:v.desc,notes:v.notes});localStorage.setItem(LASTKEY,id);save();
+  closeM();render();var t=document.createElement('div');t.className='toast';t.textContent='تم حفظ القيد '+(a.nextN-1)+' في '+a.name;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+
+load();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js');
+showLockScreen();
+
+</script>
+</body>
+</html>
