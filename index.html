@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6efe0;color:#22201a;font-size:16px}
-header{border-bottom:3px solid #b87333;background:#14284b;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+#top{position:sticky;top:0;z-index:5}header{border-bottom:3px solid #b87333;background:#14284b;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}#bkbar{padding:8px 14px;font-size:13px;font-weight:bold;text-align:center;color:#fff;background:#7a6a52}#bkbar.ok{background:#12733b}#bkbar.bad{background:#b3261e}#bkbar.wait{background:#a56a00}
 header h1{font-size:19px;margin:0;flex:1}
 header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit}
 main{padding:14px;max-width:640px;margin:0 auto;padding-bottom:90px}
@@ -35,11 +35,11 @@ label{display:block;margin-top:10px;font-size:14px;color:#4a3d2a}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:16px;max-height:92vh;overflow:auto}
 .sheet h2{margin:0 0 4px;font-size:18px}
-.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#12733b;color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-size:14px}.bk{background:#fff;border:1px solid #d8c7a6;border-right:5px solid #b87333;border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px}.bk button{margin-top:6px;background:#b87333;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit}.lock{position:fixed;inset:0;background:#14284b;color:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}.lock .fp{font-size:64px}.lock button{background:#b87333;color:#fff;border:0;border-radius:12px;padding:14px 26px;font:inherit;font-weight:bold}.lock .m{font-size:14px;color:#efe3cc;max-width:320px}.link{background:none;border:0;color:#14284b;font:inherit;padding:4px 8px}
+.toast{position:fixed;top:120px;left:50%;transform:translateX(-50%);background:#12733b;color:#fff;padding:10px 18px;border-radius:20px;z-index:20;font-size:14px}.bk{background:#fff;border:1px solid #d8c7a6;border-right:5px solid #b87333;border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px}.bk button{margin-top:6px;background:#b87333;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit}.lock{position:fixed;inset:0;background:#14284b;color:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}.lock .fp{font-size:64px}.lock button{background:#b87333;color:#fff;border:0;border-radius:12px;padding:14px 26px;font:inherit;font-weight:bold}.lock .m{font-size:14px;color:#efe3cc;max-width:320px}.link{background:none;border:0;color:#14284b;font:inherit;padding:4px 8px}
 </style>
 </head>
 <body>
-<header><button id="back" style="display:none">→ رجوع</button><h1 id="title">دفتر الحسابات</h1><button id="menu">⋯</button></header>
+<div id="top"><header><button id="back" style="display:none">→ رجوع</button><h1 id="title">دفتر الحسابات</h1><button id="menu">⋯</button></header><div id="bkbar" onclick="bkBarTap()"></div></div>
 <main id="app"></main>
 <div id="modal"></div>
 <div id="lock" class="lock" style="display:none"></div>
@@ -57,7 +57,6 @@ function render(){
   var app=$('app'),h='';
   $('back').style.display=cur?'':'none';
   if(!storageOK)h+='<div class="warn">المتصفح مش بيسمح بحفظ البيانات هنا. افتح الملف في Chrome أو Safari عادي مش من جوا واتساب.</div>';
-  h+=bkBanner();
   if(!cur){
     $('title').textContent='دفتر الحسابات';
     if(!db.accounts.length)h+='<div class="empty">لسه مفيش حسابات.<br>اضغط "حساب جديد" وسجل اسم الشخص.</div>';
@@ -116,25 +115,32 @@ function renameAcc(){var a=acc(cur);modal('<h2>تغيير الاسم</h2><input 
 function delAcc(){var b=$('delacc');if(!delArm){delArm=1;b.textContent='اضغط تاني لتأكيد حذف الحساب وكل قيوده';return}delArm=0;db.accounts=db.accounts.filter(function(x){return x.id!==cur});cur=null;save();closeM();render()}
 
 /* ---------- نسخ احتياطي تلقائي ---------- */
-var bk={supported:typeof window.showDirectoryPicker==='function',handle:null,state:'none',last:null,err:''};
+var bk={supported:typeof window.showDirectoryPicker==='function',handle:null,state:'none',last:null,err:'',ver:0,okver:0,q:Promise.resolve(),inited:false};
 function idb(){return new Promise(function(res,rej){var r=indexedDB.open('daftar-bk',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
 function idbGet(k){return idb().then(function(d){return new Promise(function(res){var q=d.transaction('k').objectStore('k').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}})})}
 function idbSet(k,v){return idb().then(function(d){return new Promise(function(res){var t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=res})})}
-function bkInit(){if(!bk.supported){render();return}
-  idbGet('dir').then(function(h){if(!h){render();return}bk.handle=h;return h.queryPermission({mode:'readwrite'}).then(function(p){bk.state=p==='granted'?'ok':'need';if(p==='granted')autoBackup(true);render()})}).catch(function(){render()})}
-function bkChoose(){window.showDirectoryPicker({mode:'readwrite'}).then(function(h){bk.handle=h;bk.state='ok';return idbSet('dir',h)}).then(function(){autoBackup(true);render()}).catch(function(e){if(e&&e.name!=='AbortError'){bk.err='تعذر اختيار المجلد: '+e.name;render()}})}
-function bkRegrant(){bk.handle.requestPermission({mode:'readwrite'}).then(function(p){bk.state=p==='granted'?'ok':'need';if(p==='granted')autoBackup(true);render()})}
-var bkT=null;
-function autoBackup(now){if(!bk.handle||bk.state!=='ok')return;clearTimeout(bkT);bkT=setTimeout(doBackup,now?0:800)}
-function doBackup(){var data=backupText();
-  bk.handle.getFileHandle('daftar-backup.json',{create:true}).then(function(f){return f.createWritable()}).then(function(w){return w.write(data).then(function(){return w.close()})}).then(function(){bk.last=new Date();bk.err='';render()}).catch(function(e){bk.state='need';bk.err='فشل النسخ: '+e.name;render()})}
-function bkBanner(){
-  if(!bk.supported)return '<div class="bk">النسخ التلقائي لمجلد مش متاح في المتصفح ده. استخدم Chrome على أندرويد (إصدار 132 أو أحدث).</div>';
-  if(!bk.handle)return '<div class="bk">النسخ الاحتياطي التلقائي لسه مش شغال.<br><button onclick="bkChoose()">اختار مجلد النسخ الاحتياطي</button>'+(bk.err?'<div class="muted">'+bk.err+'</div>':'')+'</div>';
-  if(bk.state!=='ok')return '<div class="bk">المتصفح طلب تأكيد تاني للنسخ التلقائي ('+esc(bk.handle.name)+').<br><button onclick="bkRegrant()">تفعيل النسخ</button>'+(bk.err?'<div class="muted">'+bk.err+'</div>':'')+'</div>';
-  return '<div class="bk">✔ النسخ التلقائي شغال في مجلد "'+esc(bk.handle.name)+'"'+(bk.last?' · آخر نسخة '+two(bk.last.getHours())+':'+two(bk.last.getMinutes()):'')+'</div>';
-}
-
+function bkInit(){
+  if(!bk.supported){bkStatus();return}
+  idbGet('dir').then(function(h){if(!h){bkStatus();return}bk.handle=h;return h.queryPermission({mode:'readwrite'}).then(function(p){bk.state=p==='granted'?'ok':'need';bkStatus();if(p==='granted'&&dk)autoBackup()})}).catch(function(){bkStatus()})}
+/* أول لمسة في أي مكان بعد فتح التطبيق: لو المتصفح محتاج تأكيد، نطلبه فوراً (لازم يكون بلمسة المستخدم) */
+document.addEventListener('pointerdown',function(){if(bk.handle&&bk.state==='need'&&!bk.asking){bk.asking=true;try{bk.handle.requestPermission({mode:'readwrite'}).then(function(p){bk.asking=false;bk.state=p==='granted'?'ok':'need';bkStatus();if(p==='granted')autoBackup()}).catch(function(){bk.asking=false})}catch(e){bk.asking=false}}},true);
+function bkChoose(){window.showDirectoryPicker({mode:'readwrite'}).then(function(h){bk.handle=h;bk.state='ok';return idbSet('dir',h)}).then(function(){bkStatus();autoBackup()}).catch(function(e){if(e&&e.name!=='AbortError'){bk.err='تعذر اختيار المجلد: '+e.name;bkStatus()}})}
+function bkRegrant(){bk.handle.requestPermission({mode:'readwrite'}).then(function(p){bk.state=p==='granted'?'ok':'need';bkStatus();if(p==='granted')autoBackup()}).catch(function(){})}
+function bkBarTap(){if(!bk.supported)return;if(!bk.handle)bkChoose();else if(bk.state!=='ok')bkRegrant();else autoBackup()}
+/* كل حفظ يكتب النسخة فوراً. لو فشل، الحالة بتفضل حمرا لحد ما تنجح */
+function autoBackup(){bk.ver=Math.max(bk.ver,1);if(!bk.handle||bk.state!=='ok'||!env||!env.ct){bkStatus();return}var v=bk.ver;bk.q=bk.q.then(function(){return doBackup(v)});bkStatus()}
+function noteChange(){bk.ver++}
+function doBackup(v){var data=backupText();
+  return bk.handle.getFileHandle('daftar-backup.json',{create:true}).then(function(f){return f.createWritable()}).then(function(w){return w.write(data).then(function(){return w.close()})}).then(function(){bk.last=new Date();bk.err='';bk.okver=Math.max(bk.okver,v);bkStatus()}).catch(function(e){bk.state='need';bk.err='فشل كتابة النسخة ('+(e&&e.name||'')+')';bkStatus()})}
+function bkStatus(){var b=$('bkbar');if(!b)return;var cls='bad',t='';
+  if(!dk){b.className='';b.textContent='';b.style.display='none';return}b.style.display='';
+  if(!bk.supported){t='⚠ النسخ التلقائي مش مدعوم هنا. افتح التطبيق في Chrome أندرويد 132 أو أحدث'}
+  else if(!bk.handle){t='⚠ مفيش نسخ احتياطي. اضغط هنا واختار فولدر'}
+  else if(bk.state!=='ok'){t='⚠ النسخ الاحتياطي واقف: المتصفح محتاج تأكيد. اضغط هنا'+(bk.err?' ('+bk.err+')':'')}
+  else if(bk.ver>bk.okver&&bk.ver>1){cls='wait';t='جاري كتابة النسخة...'}
+  else if(bk.last){cls='ok';t='✔ النسخ الاحتياطي شغال · آخر نسخة '+two(bk.last.getHours())+':'+two(bk.last.getMinutes())+':'+two(bk.last.getSeconds())+' · '+bk.handle.name}
+  else{cls='wait';t='جاري النسخ الأول...'}
+  b.className=cls;b.textContent=t}
 /* ---------- تشفير + قفل ---------- */
 var EK='daftar.env', env=null, dk=null, dkRaw=null, unlockedAt=0, enc=new TextEncoder(), dec=new TextDecoder(), wq=Promise.resolve();
 function b64(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
@@ -149,9 +155,9 @@ function setupVault(pass,initial){var salt=rnd(16),iter=600000;
    .then(function(w){env={v:1,salt:b64(salt),iter:iter,wk:w};db=initial||{nextAcc:1,accounts:[]};return persist()})}
 function openWithKey(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',true,['encrypt','decrypt']).then(function(k){dk=k;dkRaw=raw;return aesDec(k,{iv:env.iv,ct:env.ct})}).then(function(pt){db=JSON.parse(dec.decode(pt))})}
 function unlockPass(pass){return kdf(pass,unb64(env.salt),env.iter).then(function(wk){return aesDec(wk,env.wk)}).then(openWithKey)}
-function persist(){var snap=JSON.stringify(db);wq=wq.then(function(){return aesEnc(dk,enc.encode(snap))}).then(function(o){env.iv=o.iv;env.ct=o.ct;try{localStorage.setItem(EK,JSON.stringify(env));storageOK=true}catch(e){storageOK=false;alert('تعذر الحفظ على الجهاز.')}autoBackup()}).catch(function(){});return wq}
+function persist(){var snap=JSON.stringify(db);wq=wq.then(function(){return aesEnc(dk,enc.encode(snap))}).then(function(o){env.iv=o.iv;env.ct=o.ct;try{localStorage.setItem(EK,JSON.stringify(env));storageOK=true}catch(e){storageOK=false;alert('تعذر الحفظ على الجهاز.')}noteChange();autoBackup()}).catch(function(){});return wq}
 function backupText(){var e={v:env.v,salt:env.salt,iter:env.iter,wk:env.wk,iv:env.iv,ct:env.ct};return JSON.stringify(e)}
-function lockNow(){dk=null;dkRaw=null;db={nextAcc:1,accounts:[]};cur=null;closeM();showLockScreen()}
+function lockNow(){dk=null;dkRaw=null;db={nextAcc:1,accounts:[]};cur=null;closeM();bkStatus();showLockScreen()}
 function showLockScreen(msg){var l=$('lock');l.style.display='flex';
   if(!cryptoOK()){l.innerHTML='<div class="fp">⚠️</div><div class="m">التشفير محتاج Chrome ولينك https. افتح التطبيق من اللينك الرسمي.</div>';return}
   if(!env){l.innerHTML='<div class="fp">🔐</div><b style="font-size:20px">إعداد الدفتر</b><div class="m">اختار عبارة سر. بتتستخدم لتشفير كل بياناتك والنسخة الاحتياطية.<br><b>لو نسيتها مفيش أي طريقة لاسترجاع البيانات، ولا أنا ولا أي حد يقدر.</b> اكتبها في مكان آمن.</div><input id="p1" type="password" placeholder="عبارة السر (8 حروف على الأقل)" style="max-width:320px"><input id="p2" type="password" placeholder="أعد كتابتها" style="max-width:320px"><div class="m" id="lerr"></div><button id="lockbtn">إنشاء الدفتر</button>';
@@ -161,7 +167,7 @@ function showLockScreen(msg){var l=$('lock');l.style.display='flex';
   l.innerHTML='<div class="fp">🔒</div><b style="font-size:20px">دفتر الحسابات</b><div class="m">'+(msg||'ادخل عبارة السر')+'</div><input id="p1" type="password" placeholder="عبارة السر" style="max-width:320px"><div class="m" id="lerr"></div><button id="lockbtn">فتح</button>'+(env.prf?'<button id="fpbtn" style="background:#efe3cc;color:#14284b">فتح بالبصمة</button>':'');
   var go=function(){$('lerr').textContent='جاري الفتح...';unlockPass($('p1').value).then(afterOpen).catch(function(){$('lerr').textContent='عبارة السر غلط';})};
   $('lockbtn').onclick=go;$('p1').onkeydown=function(e){if(e.key==='Enter')go()};if(env.prf){$('fpbtn').onclick=fpUnlock;}}
-function afterOpen(){$('lock').style.display='none';unlockedAt=Date.now();render();bkInit();if(/[?&]add=1/.test(location.search))quickAdd()}
+function afterOpen(){$('lock').style.display='none';unlockedAt=Date.now();render();bkStatus();if(bk.handle&&bk.state==='ok')autoBackup();if(/[?&]add=1/.test(location.search))quickAdd()}
 /* بصمة: تفتح المفتاح فعلاً عن طريق WebAuthn PRF لو الموبايل بيدعمه */
 var PRFSALT=enc.encode('daftar-prf-v1');
 function prfKey(out){return crypto.subtle.importKey('raw',out,'AES-GCM',false,['encrypt','decrypt'])}
@@ -192,7 +198,7 @@ function quickSave(){var v=readForm();if(!v)return;var id=+$('q_acc').value,a=ac
 load();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js');
-showLockScreen();
+bkInit();showLockScreen();
 
 </script>
 </body>
